@@ -30,20 +30,20 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: Use React routes and accessible loading, empty, success, and error states with Bootstrap.
+- Logic tier decision: Express routes delegate validation and business behavior to explicit service functions.
+- Data tier decision: Mongoose schemas own validation and stable seed upserts preserve unrelated records.
+- Activity tracking approach: Validate IDs and references, then store minutes, computed points, and the current occurrence date.
+- Team management approach: Require a name and mascot, default members to an empty array, and accept existing member IDs.
+- Leaderboard approach: Aggregate activity points by team and return rank-ordered entries.
+- Workout suggestions approach: Match the user's fitness goal or recent activity type to workout focus.
 
 ## Test plan
 
 Record the commands you run and what each failure means.
 
-- Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
-- API command: `npm run test:api --prefix octofit-tracker/backend`
-- Frontend command: `npm test --prefix octofit-tracker/frontend`
-- Backend build command: `npm run build --prefix octofit-tracker/backend`
-- Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+- Data-tier command: `npm run test:data --prefix octofit-tracker/backend` - verifies schemas and idempotent representative seed data.
+- API command: `npm run test:api --prefix octofit-tracker/backend` - verifies request validation and all four API capabilities.
+- Frontend command: `npm test --prefix octofit-tracker/frontend` - verifies routes and loading, empty, success, and error states.
+- Backend build command: `npm run build --prefix octofit-tracker/backend` - verifies Express and Mongoose TypeScript.
+- Frontend build command: `npm run build --prefix octofit-tracker/frontend` - verifies React, Router, and Vite compilation.
